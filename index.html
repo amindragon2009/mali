@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامه‌ریز مالی هوشمند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --bg-main: #ffffff;
+            --bg-secondary: #f3f4f6;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-theme {
+            --bg-main: #111827;
+            --bg-secondary: #1f2937;
+            --bg-card: #1f2937;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border: #374151;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .header-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* Navigation Tabs */
+        .tabs-container {
+            background: var(--bg-card);
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-secondary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* View Controls */
+        .view-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            font-family: 'Vazirmatn', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .sort-select {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+        }
+
+        /* Categories Container Layouts */
+        .categories-container {
+            transition: all 0.3s ease;
+        }
+
+        /* List View */
+        .categories-container.view-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Grid Views */
+        .categories-container.view-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .categories-container.view-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .categories-container.view-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* Compact View */
+        .categories-container.view-compact .category-item {
+            padding: 15px;
+        }
+
+        .categories-container.view-compact .category-stats,
+        .categories-container.view-compact .subcategory-list {
+            display: none;
+        }
+
+        /* Card View */
+        .categories-container.view-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .categories-container.view-cards .category-item {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Category Item */
+        .category-item {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: move;
+            position: relative;
+        }
+
+        .category-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .category-item.drag-over {
+            border: 2px dashed var(--primary);
+        }
+
+        .category-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .drag-handle {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            cursor: move;
+            color: var(--text-secondary);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .category-item:hover .drag-handle {
+            opacity: 1;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .category-amount {
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: bold;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            transition: all 0.3s;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group .form-control {
+            flex: 1;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--border);
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: var(--primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Progress Bar Styles */
+        .progress {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* Multi-segment Progress Bar */
+        .progress-multi {
+            width: 100%;
+            height: 35px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+            display: flex;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-segment {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.5s ease;
+            position: relative;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .progress-segment.used {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+        }
+
+        .progress-segment.allocated {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        .progress-segment.remaining {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .progress-legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .category-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--bg-main);
+            border-radius: 8px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .subcategory-list {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .subcategory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: var(--bg-main);
+            border-radius: 5px;
+            margin-bottom: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .subcategory-form-item {
+            display: grid;
+            grid-template-columns: 2fr 100px 1fr 80px;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .subcategory-form-item input, .subcategory-form-item select {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .type-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: var(--primary);
+            color: white;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .edit-mode-badge {
+            background: var(--warning);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-right: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Vazirmatn', sans-serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .close-btn {
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            animation: slideInRight 0.3s;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .notification.success { background: var(--success); }
+        .notification.error { background: var(--danger); }
+        .notification.warning { background: var(--warning); }
+        .notification.info { background: var(--info); }
+
+        /* Charts Container */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-card h3 {
+            font-family: 'Vazirmatn', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .categories-container.view-grid-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .categories-container.view-grid-4,
+            .categories-container.view-grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { font-size: 14px; padding: 10px 15px; }
+            .modal-content { width: 95%; padding: 20px; }
+            .subcategory-form-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .category-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .categories-container.view-grid-4,
+            .categories-container.view-grid-3,
+            .categories-container.view-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .view-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background: var(--text-primary);
+            color: var(--bg-main);
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 998;
+        }
+
+        .quick-action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        table {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        select {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="app.toggleTheme()">
+        <span id="themeIcon">🌙</span>
+    </button>
+
+    <div class="quick-actions">
+        <button class="quick-action-btn tooltip" onclick="app.exportData()">
+            <span>📥</span>
+            <span class="tooltip-text">دانلود اطلاعات</span>
+        </button>
+        <button class="quick-action-btn tooltip" onclick="app.printReport()">
+            <span>🖨️</span>
+            <span class="tooltip-text">چاپ گزارش</span>
+        </button>
+        <button class="quick-action-btn tooltip" onclick="app.showCalculator()">
+            <span>🧮</span>
+            <span class="tooltip-text">ماشین حساب</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💰 برنامه‌ریز مالی هوشمند</h1>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <h3>💵 درآمد کل</h3>
+                    <div class="value" id="totalIncomeDisplay">0 تومان</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💸 هزینه‌ها</h3>
+                    <div class="value" id="totalExpensesDisplay">0 تومان</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💎 پس‌انداز</h3>
+                    <div class="value" id="totalSavingsDisplay">0 تومان</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💰 باقی‌مانده</h3>
+                    <div class="value" id="remainingDisplay">0 تومان</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="app.switchTab('dashboard')">📊 داشبورد</button>
+                <button class="tab-btn" onclick="app.switchTab('planning')">📝 برنامه‌ریزی</button>
+                <button class="tab-btn" onclick="app.switchTab('quick')">⚡ توزیع سریع</button>
+                <button class="tab-btn" onclick="app.switchTab('history')">📜 تاریخچه</button>
+                <button class="tab-btn" onclick="app.switchTab('reports')">📈 گزارشات</button>
+                <button class="tab-btn" onclick="app.switchTab('settings')">⚙️ تنظیمات</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>📊 نمودار هزینه‌ها</h3>
+                    <canvas id="expenseChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>📈 روند ماهیانه</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>📋</span>
+                        خلاصه وضعیت مالی
+                    </h2>
+                </div>
+                <div id="summaryContent"></div>
+            </div>
+        </div>
+
+        <!-- Planning Tab -->
+        <div id="planning" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>💵</span>
+                        درآمد ماهیانه
+                    </h2>
+                </div>
+                <div class="form-group">
+                    <label>درآمد اصلی (تومان)</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" id="mainIncome" placeholder="مثال: 10,000,000">
+                        <button class="btn btn-primary" onclick="app.updateIncome()">ثبت</button>
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="app.showAddIncomeModal()">
+                    <span>➕</span>
+                    افزودن درآمد اضافی
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>📂</span>
+                        دسته‌بندی هزینه‌ها
+                    </h2>
+                    <button class="btn btn-primary" onclick="app.showCategoryModal()">
+                        <span>➕</span>
+                        دسته جدید
+                    </button>
+                </div>
+                
+                <!-- View Controls -->
+                <div class="view-controls">
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="view-btn active" onclick="app.changeView('list')" title="نمایش لیستی">
+                            <span>📋</span> لیست
+                        </button>
+                        <button class="view-btn" onclick="app.changeView('grid-2')" title="نمایش 2 ستونه">
+                            <span>⚏</span> 2×2
+                        </button>
+                        <button class="view-btn" onclick="app.changeView('grid-3')" title="نمایش 3 ستونه">
+                            <span>⚐</span> 3×3
+                        </button>
+                        <button class="view-btn" onclick="app.changeView('grid-4')" title="نمایش 4 ستونه">
+                            <span>⚑</span> 4×4
+                        </button>
+                        <button class="view-btn" onclick="app.changeView('cards')" title="نمایش کارتی">
+                            <span>🎴</span> کارت
+                        </button>
+                        <button class="view-btn" onclick="app.changeView('compact')" title="نمایش فشرده">
+                            <span>📦</span> فشرده
+                        </button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <label style="font-size: 14px;">مرتب‌سازی:</label>
+                        <select class="sort-select" onchange="app.sortCategories(this.value)">
+                            <option value="default">پیش‌فرض</option>
+                            <option value="name">نام (الفبایی)</option>
+                            <option value="amount-high">مبلغ (بیشترین)</option>
+                            <option value="amount-low">مبلغ (کمترین)</option>
+                            <option value="percentage">درصد استفاده</option>
+                            <option value="remaining">باقی‌مانده</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="categoriesList" class="categories-container view-list"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>💎</span>
+                        پس‌انداز و سرمایه‌گذاری
+                    </h2>
+                </div>
+                <div class="toggle-container">
+                    <span>نوع محاسبه:</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="savingsTypeToggle" onchange="app.toggleSavingsType()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span id="savingsTypeLabel">درصدی</span>
+                </div>
+                <div class="form-group">
+                    <label id="savingsLabel">درصد پس‌انداز</label>
+                    <input type="number" class="form-control" id="savingsValue" placeholder="20">
+                </div>
+                <button class="btn btn-success" onclick="app.updateSavings()">ذخیره تنظیمات</button>
+            </div>
+        </div>
+
+        <!-- Quick Distribution Tab -->
+        <div id="quick" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>⚡</span>
+                        توزیع سریع پول
+                    </h2>
+                </div>
+                <div class="form-group">
+                    <label>مبلغ برای توزیع (تومان)</label>
+                    <input type="number" class="form-control" id="quickAmount" placeholder="مثال: 5,000,000">
+                </div>
+                <button class="btn btn-primary" onclick="app.addQuickItem()">
+                    <span>➕</span>
+                    افزودن مورد
+                </button>
+                <div id="quickItems" style="margin-top: 20px;"></div>
+                <button class="btn btn-success" onclick="app.calculateQuick()" style="margin-top: 20px;">
+                    <span>🧮</span>
+                    محاسبه توزیع
+                </button>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>📜</span>
+                        تاریخچه تراکنش‌ها
+                    </h2>
+                    <button class="btn btn-danger btn-sm" onclick="app.clearHistory()">پاک کردن همه</button>
+                </div>
+                <div id="historyList"></div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>📈</span>
+                        گزارشات مالی
+                    </h2>
+                </div>
+                <div id="reportsContent"></div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span>⚙️</span>
+                        تنظیمات برنامه
+                    </h2>
+                </div>
+                <div class="form-group">
+                    <label>واحد پول</label>
+                    <select class="form-control" id="currencyUnit">
+                        <option value="تومان">تومان</option>
+                        <option value="ریال">ریال</option>
+                        <option value="دلار">دلار</option>
+                        <option value="یورو">یورو</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>فرمت نمایش اعداد</label>
+                    <select class="form-control" id="numberFormat">
+                        <option value="fa">فارسی</option>
+                        <option value="en">انگلیسی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>نمایش پیش‌فرض دسته‌بندی‌ها</label>
+                    <select class="form-control" id="defaultView">
+                        <option value="list">لیست</option>
+                        <option value="grid-2">2×2</option>
+                        <option value="grid-3">3×3</option>
+                        <option value="grid-4">4×4</option>
+                        <option value="cards">کارت</option>
+                        <option value="compact">فشرده</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور (اختیاری)</label>
+                    <input type="password" class="form-control" id="appPassword" placeholder="برای محافظت از اطلاعات">
+                </div>
+                <button class="btn btn-success" onclick="app.saveSettings()">ذخیره تنظیمات</button>
+                <hr style="margin: 20px 0;">
+                <button class="btn btn-warning" onclick="app.backupData()">🔄 پشتیبان‌گیری</button>
+                <button class="btn btn-info" onclick="app.restoreData()">📂 بازیابی اطلاعات</button>
+                <button class="btn btn-danger" onclick="app.resetAll()">🗑️ پاک کردن همه داده‌ها</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span id="modalTitleText">افزودن دسته‌بندی</span>
+                    <span id="editModeBadge" class="edit-mode-badge" style="display: none;">حالت ویرایش</span>
+                </h2>
+                <button class="close-btn" onclick="app.closeCategoryModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>نام دسته‌بندی</label>
+                <input type="text" class="form-control" id="categoryName" placeholder="مثال: خوراک">
+            </div>
+            <div class="toggle-container">
+                <span>نوع:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="categoryTypeToggle" onchange="app.toggleCategoryType()">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span id="categoryTypeLabel">درصدی</span>
+            </div>
+            <div class="form-group">
+                <label id="categoryValueLabel">درصد از درآمد</label>
+                <input type="number" class="form-control" id="categoryValue" placeholder="مثال: 25" onchange="app.updateModalPreview()">
+            </div>
+            <div class="form-group">
+                <label>رنگ دسته‌بندی</label>
+                <input type="color" class="form-control" id="categoryColor" value="#6366f1">
+            </div>
+            <div class="form-group">
+                <label>ترتیب نمایش (اولویت)</label>
+                <input type="number" class="form-control" id="categoryOrder" placeholder="مثال: 1" min="1">
+            </div>
+            <h3 style="margin: 20px 0 10px;">زیرمجموعه‌ها</h3>
+            <button class="btn btn-sm btn-info" onclick="app.addSubcategory()">➕ افزودن زیرمجموعه</button>
+            <div id="subcategoriesList" style="margin-top: 15px;"></div>
+            
+            <!-- Preview of allocation -->
+            <div id="categoryPreview" style="margin-top: 20px; padding: 15px; background: var(--bg-secondary); border-radius: 8px; display: none;">
+                <h4 style="margin-bottom: 10px;">پیش‌نمایش تخصیص بودجه</h4>
+                <div id="previewContent"></div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="app.saveCategory()">ذخیره</button>
+                <button class="btn btn-danger" onclick="app.closeCategoryModal()">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="incomeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">افزودن درآمد اضافی</h2>
+                <button class="close-btn" onclick="app.closeIncomeModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>منبع درآمد</label>
+                <input type="text" class="form-control" id="incomeSource" placeholder="مثال: پروژه فریلنس">
+            </div>
+            <div class="form-group">
+                <label>مبلغ (تومان)</label>
+                <input type="number" class="form-control" id="incomeAmount" placeholder="مثال: 2,000,000">
+            </div>
+            <div class="form-group">
+                <label>تاریخ</label>
+                <input type="date" class="form-control" id="incomeDate">
+            </div>
+            <button class="btn btn-success" onclick="app.saveAdditionalIncome()">ذخیره</button>
+            <button class="btn btn-danger" onclick="app.closeIncomeModal()">انصراف</button>
+        </div>
+    </div>
+
+    <script>
+        // Main Application Object
+        const app = {
+            data: {
+                income: 0,
+                additionalIncome: [],
+                categories: [],
+                categoriesOrder: [],
+                savings: { type: 'percentage', value: 0 },
+                quickItems: [],
+                history: [],
+                settings: {
+                    currency: 'تومان',
+                    numberFormat: 'fa',
+                    theme: 'light',
+                    password: '',
+                    defaultView: 'list',
+                    currentView: 'list',
+                    sortBy: 'default'
+                }
+            },
+
+            editingCategoryId: null,
+            subcategoryCounter: 0,
+            draggedElement: null,
+
+            init() {
+                this.loadData();
+                this.bindEvents();
+                this.updateDisplay();
+                this.initCharts();
+                this.initDragAndDrop();
+                console.log('Application initialized');
+            },
+
+            bindEvents() {
+                document.addEventListener('DOMContentLoaded', () => {
+                    this.loadData();
+                });
+
+                // Auto-save every 30 seconds
+                setInterval(() => {
+                    this.saveData();
+                }, 30000);
+
+                // Add input listeners for live updates
+                document.addEventListener('input', (e) => {
+                    if (e.target.id && e.target.id.startsWith('sub_')) {
+                        this.updateModalPreview();
+                    }
+                });
+            },
+
+            // Initialize Drag and Drop
+            initDragAndDrop() {
+                // Will be called when categories are loaded
+            },
+
+            setupDragAndDrop() {
+                const container = document.getElementById('categoriesList');
+                if (!container) return;
+
+                const items = container.querySelectorAll('.category-item');
+                
+                items.forEach(item => {
+                    item.draggable = true;
+                    
+                    item.addEventListener('dragstart', (e) => {
+                        this.draggedElement = item;
+                        item.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/html', item.innerHTML);
+                    });
+
+                    item.addEventListener('dragend', (e) => {
+                        item.classList.remove('dragging');
+                        this.draggedElement = null;
+                    });
+
+                    item.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        item.classList.add('drag-over');
+                    });
+
+                    item.addEventListener('dragleave', (e) => {
+                        item.classList.remove('drag-over');
+                    });
+
+                    item.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        item.classList.remove('drag-over');
+                        
+                        if (this.draggedElement && this.draggedElement !== item) {
+                            const draggedId = parseInt(this.draggedElement.dataset.categoryId);
+                            const targetId = parseInt(item.dataset.categoryId);
+                            
+                            this.swapCategories(draggedId, targetId);
+                        }
+                    });
+                });
+            },
+
+            swapCategories(draggedId, targetId) {
+                const draggedIndex = this.data.categories.findIndex(c => c.id === draggedId);
+                const targetIndex = this.data.categories.findIndex(c => c.id === targetId);
+                
+                if (draggedIndex !== -1 && targetIndex !== -1) {
+                    // Swap categories
+                    [this.data.categories[draggedIndex], this.data.categories[targetIndex]] = 
+                    [this.data.categories[targetIndex], this.data.categories[draggedIndex]];
+                    
+                    // Update order
+                    this.data.categories.forEach((cat, index) => {
+                        cat.order = index + 1;
+                    });
+                    
+                    this.saveData();
+                    this.loadCategories();
+                    this.showNotification('ترتیب دسته‌بندی‌ها تغییر کرد', 'success');
+                }
+            },
+
+            // View Management
+            changeView(viewType) {
+                // Remove active class from all view buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                event.target.closest('.view-btn').classList.add('active');
+                
+                // Update container class
+                const container = document.getElementById('categoriesList');
+                if (container) {
+                    container.className = `categories-container view-${viewType}`;
+                }
+                
+                // Save current view
+                this.data.settings.currentView = viewType;
+                this.saveData();
+                
+                // Re-setup drag and drop for new layout
+                setTimeout(() => this.setupDragAndDrop(), 100);
+            },
+
+            // Sort Categories
+            sortCategories(sortBy) {
+                this.data.settings.sortBy = sortBy;
+                
+                let sortedCategories = [...this.data.categories];
+                
+                switch(sortBy) {
+                    case 'name':
+                        sortedCategories.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+                        break;
+                    case 'amount-high':
+                        sortedCategories.sort((a, b) => {
+                            const amountA = this.calculateCategoryAllocation(a).total;
+                            const amountB = this.calculateCategoryAllocation(b).total;
+                            return amountB - amountA;
+                        });
+                        break;
+                    case 'amount-low':
+                        sortedCategories.sort((a, b) => {
+                            const amountA = this.calculateCategoryAllocation(a).total;
+                            const amountB = this.calculateCategoryAllocation(b).total;
+                            return amountA - amountB;
+                        });
+                        break;
+                    case 'percentage':
+                        sortedCategories.sort((a, b) => {
+                            const usedA = this.calculateCategoryAllocation(a).usedPercentage;
+                            const usedB = this.calculateCategoryAllocation(b).usedPercentage;
+                            return usedB - usedA;
+                        });
+                        break;
+                    case 'remaining':
+                        sortedCategories.sort((a, b) => {
+                            const remainingA = this.calculateCategoryAllocation(a).remaining;
+                            const remainingB = this.calculateCategoryAllocation(b).remaining;
+                            return remainingB - remainingA;
+                        });
+                        break;
+                    default:
+                        // Use original order
+                        sortedCategories.sort((a, b) => (a.order || 0) - (b.order || 0));
+                }
+                
+                this.data.categories = sortedCategories;
+                this.loadCategories();
+            },
+
+            // Calculate category allocation
+            calculateCategoryAllocation(category) {
+                const categoryAmount = category.type === 'percentage' 
+                    ? (this.data.income * category.value / 100) 
+                    : category.value;
+
+                let totalSubcategoriesAmount = 0;
+                let fixedSubcategoriesAmount = 0;
+                let percentageSubcategoriesAmount = 0;
+
+                if (category.subcategories && category.subcategories.length > 0) {
+                    category.subcategories.forEach(sub => {
+                        if (sub.type === 'percentage') {
+                            const subAmount = categoryAmount * sub.value / 100;
+                            percentageSubcategoriesAmount += subAmount;
+                            totalSubcategoriesAmount += subAmount;
+                        } else {
+                            fixedSubcategoriesAmount += sub.value;
+                            totalSubcategoriesAmount += sub.value;
+                        }
+                    });
+                }
+
+                const remaining = categoryAmount - totalSubcategoriesAmount;
+                const remainingPercentage = categoryAmount > 0 ? (remaining / categoryAmount * 100) : 0;
+                const usedPercentage = categoryAmount > 0 ? (totalSubcategoriesAmount / categoryAmount * 100) : 0;
+
+                return {
+                    total: categoryAmount,
+                    used: totalSubcategoriesAmount,
+                    remaining: remaining,
+                    remainingPercentage: remainingPercentage,
+                    usedPercentage: usedPercentage,
+                    fixedAmount: fixedSubcategoriesAmount,
+                    percentageAmount: percentageSubcategoriesAmount
+                };
+            },
+
+            // Update modal preview
+            updateModalPreview() {
+                const value = parseFloat(document.getElementById('categoryValue').value) || 0;
+                const type = document.getElementById('categoryTypeToggle').checked ? 'fixed' : 'percentage';
+                
+                if (value <= 0) {
+                    document.getElementById('categoryPreview').style.display = 'none';
+                    return;
+                }
+
+                const categoryAmount = type === 'percentage' 
+                    ? (this.data.income * value / 100) 
+                    : value;
+
+                // Calculate subcategories total
+                let totalSubs = 0;
+                const subItems = document.getElementById('subcategoriesList').querySelectorAll('.subcategory-form-item');
+                subItems.forEach((item, index) => {
+                    const id = index + 1;
+                    const subType = document.getElementById(`sub_type_${id}`)?.value || 'percentage';
+                    const subValue = parseFloat(document.getElementById(`sub_value_${id}`)?.value) || 0;
+                    
+                    if (subValue) {
+                        if (subType === 'percentage') {
+                            totalSubs += categoryAmount * subValue / 100;
+                        } else {
+                            totalSubs += subValue;
+                        }
+                    }
+                });
+
+                const remaining = categoryAmount - totalSubs;
+                const usedPercentage = categoryAmount > 0 ? (totalSubs / categoryAmount * 100) : 0;
+
+                document.getElementById('categoryPreview').style.display = 'block';
+                document.getElementById('previewContent').innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>بودجه کل: <strong>${this.formatNumber(categoryAmount)} ${this.data.settings.currency}</strong></div>
+                        <div>استفاده شده: <strong>${this.formatNumber(totalSubs)} ${this.data.settings.currency} (${usedPercentage.toFixed(1)}%)</strong></div>
+                        <div>باقی‌مانده: <strong style="color: ${remaining < 0 ? 'var(--danger)' : 'var(--success)'}">${this.formatNumber(remaining)} ${this.data.settings.currency}</strong></div>
+                        <div>وضعیت: <strong>${remaining < 0 ? '⚠️ بیش از بودجه' : '✅ در محدوده بودجه'}</strong></div>
+                    </div>
+                `;
+            },
+
+            // Data Management
+            loadData() {
+                const saved = localStorage.getItem('financialPlannerData');
+                if (saved) {
+                    try {
+                        this.data = JSON.parse(saved);
+                        this.applySettings();
+                        this.updateDisplay();
+                        
+                        // Apply saved view
+                        if (this.data.settings.currentView) {
+                            const viewBtn = document.querySelector(`.view-btn[onclick*="${this.data.settings.currentView}"]`);
+                            if (viewBtn) {
+                                document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+                                viewBtn.classList.add('active');
+                                const container = document.getElementById('categoriesList');
+                                if (container) {
+                                    container.className = `categories-container view-${this.data.settings.currentView}`;
+                                }
+                            }
+                        }
+                        
+                        this.showNotification('اطلاعات بارگذاری شد', 'success');
+                    } catch (e) {
+                        console.error('Error loading data:', e);
+                        this.showNotification('خطا در بارگذاری اطلاعات', 'error');
+                    }
+                }
+            },
+
+            saveData() {
+                try {
+                    localStorage.setItem('financialPlannerData', JSON.stringify(this.data));
+                    return true;
+                } catch (e) {
+                    console.error('Error saving data:', e);
+                    this.showNotification('خطا در ذخیره اطلاعات', 'error');
+                    return false;
+                }
+            },
+
+            // Theme Management
+            toggleTheme() {
+                const body = document.body;
+                const isDark = body.classList.toggle('dark-theme');
+                document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+                this.data.settings.theme = isDark ? 'dark' : 'light';
+                this.saveData();
+            },
+
+            applySettings() {
+                if (this.data.settings.theme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    document.getElementById('themeIcon').textContent = '☀️';
+                }
+
+                if (this.data.settings.currency) {
+                    document.getElementById('currencyUnit').value = this.data.settings.currency;
+                }
+                if (this.data.settings.numberFormat) {
+                    document.getElementById('numberFormat').value = this.data.settings.numberFormat;
+                }
+                if (this.data.settings.defaultView) {
+                    document.getElementById('defaultView').value = this.data.settings.defaultView;
+                }
+            },
+
+            // Tab Navigation
+            switchTab(tabName) {
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+                document.getElementById(tabName).classList.add('active');
+                event.target.classList.add('active');
+
+                if (tabName === 'history') {
+                    this.loadHistory();
+                } else if (tabName === 'reports') {
+                    this.generateReports();
+                } else if (tabName === 'planning') {
+                    this.loadCategories();
+                } else if (tabName === 'dashboard') {
+                    this.updateCharts();
+                } else if (tabName === 'quick') {
+                    this.loadQuickItems();
+                }
+            },
+
+            // Income Management
+            updateIncome() {
+                const income = parseFloat(document.getElementById('mainIncome').value) || 0;
+                this.data.income = income;
+                this.saveData();
+                this.updateDisplay();
+                this.loadCategories();
+                this.addHistory('درآمد', `درآمد اصلی: ${this.formatNumber(income)} ${this.data.settings.currency}`);
+                this.showNotification('درآمد ثبت شد', 'success');
+            },
+
+            showAddIncomeModal() {
+                document.getElementById('incomeModal').classList.add('active');
+                document.getElementById('incomeDate').value = new Date().toISOString().split('T')[0];
+            },
+
+            closeIncomeModal() {
+                document.getElementById('incomeModal').classList.remove('active');
+            },
+
+            saveAdditionalIncome() {
+                const source = document.getElementById('incomeSource').value;
+                const amount = parseFloat(document.getElementById('incomeAmount').value) || 0;
+                const date = document.getElementById('incomeDate').value;
+
+                if (!source || !amount) {
+                    this.showNotification('لطفا همه فیلدها را پر کنید', 'error');
+                    return;
+                }
+
+                this.data.additionalIncome.push({ source, amount, date });
+                this.data.income += amount;
+                
+                this.saveData();
+                this.updateDisplay();
+                this.loadCategories();
+                this.addHistory('درآمد اضافی', `${source}: ${this.formatNumber(amount)} ${this.data.settings.currency}`);
+                this.showNotification('درآمد اضافی ثبت شد', 'success');
+                this.closeIncomeModal();
+
+                document.getElementById('incomeSource').value = '';
+                document.getElementById('incomeAmount').value = '';
+            },
+
+            // Category Management
+            showCategoryModal(categoryId = null) {
+                document.getElementById('categoryModal').classList.add('active');
+                this.subcategoryCounter = 0;
+                
+                this.resetCategoryForm();
+                
+                if (categoryId) {
+                    this.editingCategoryId = categoryId;
+                    const category = this.data.categories.find(c => c.id === categoryId);
+                    
+                    if (category) {
+                        document.getElementById('editModeBadge').style.display = 'inline-block';
+                        document.getElementById('modalTitleText').textContent = 'ویرایش دسته‌بندی';
+                        
+                        document.getElementById('categoryName').value = category.name;
+                        document.getElementById('categoryValue').value = category.value;
+                        document.getElementById('categoryColor').value = category.color || '#6366f1';
+                        document.getElementById('categoryOrder').value = category.order || '';
+                        document.getElementById('categoryTypeToggle').checked = category.type === 'fixed';
+                        this.toggleCategoryType();
+                        
+                        if (category.subcategories && category.subcategories.length > 0) {
+                            category.subcategories.forEach(sub => {
+                                this.addSubcategory(sub.name, sub.value, sub.type);
+                            });
+                        }
+                        
+                        this.updateModalPreview();
+                    }
+                } else {
+                    this.editingCategoryId = null;
+                    document.getElementById('editModeBadge').style.display = 'none';
+                    document.getElementById('modalTitleText').textContent = 'افزودن دسته‌بندی';
+                    
+                    // Set default order
+                    document.getElementById('categoryOrder').value = this.data.categories.length + 1;
+                }
+            },
+
+            resetCategoryForm() {
+                document.getElementById('categoryName').value = '';
+                document.getElementById('categoryValue').value = '';
+                document.getElementById('categoryColor').value = '#6366f1';
+                document.getElementById('categoryOrder').value = '';
+                document.getElementById('categoryTypeToggle').checked = false;
+                document.getElementById('subcategoriesList').innerHTML = '';
+                document.getElementById('categoryPreview').style.display = 'none';
+                this.toggleCategoryType();
+            },
+
+            closeCategoryModal() {
+                document.getElementById('categoryModal').classList.remove('active');
+                this.editingCategoryId = null;
+                this.subcategoryCounter = 0;
+                this.resetCategoryForm();
+            },
+
+            toggleCategoryType() {
+                const isFixed = document.getElementById('categoryTypeToggle').checked;
+                document.getElementById('categoryTypeLabel').textContent = isFixed ? 'مبلغ ثابت' : 'درصدی';
+                document.getElementById('categoryValueLabel').textContent = isFixed ? 'مبلغ (تومان)' : 'درصد از درآمد';
+                this.updateModalPreview();
+            },
+
+            toggleSubcategoryType(id) {
+                const select = document.getElementById(`sub_type_${id}`);
+                const label = document.getElementById(`sub_label_${id}`);
+                
+                if (select.value === 'percentage') {
+                    label.textContent = 'درصد';
+                } else {
+                    label.textContent = 'مبلغ';
+                }
+                this.updateModalPreview();
+            },
+
+            addSubcategory(name = '', value = '', type = 'percentage') {
+                this.subcategoryCounter++;
+                const id = this.subcategoryCounter;
+                const div = document.createElement('div');
+                div.className = 'subcategory-form-item';
+                div.innerHTML = `
+                    <input type="text" class="form-control" placeholder="نام زیرمجموعه" value="${name}" id="sub_name_${id}">
+                    <select class="form-control" id="sub_type_${id}" onchange="app.toggleSubcategoryType(${id})">
+                        <option value="percentage" ${type === 'percentage' ? 'selected' : ''}>درصدی</option>
+                        <option value="fixed" ${type === 'fixed' ? 'selected' : ''}>ثابت</option>
+                    </select>
+                    <input type="number" class="form-control" placeholder="مقدار" value="${value}" id="sub_value_${id}" onchange="app.updateModalPreview()">
+                    <button class="btn btn-danger btn-sm" onclick="this.parentElement.remove(); app.updateModalPreview();">حذف</button>
+                `;
+                document.getElementById('subcategoriesList').appendChild(div);
+                this.updateModalPreview();
+            },
+
+            saveCategory() {
+                const name = document.getElementById('categoryName').value;
+                const value = parseFloat(document.getElementById('categoryValue').value) || 0;
+                const color = document.getElementById('categoryColor').value;
+                const order = parseInt(document.getElementById('categoryOrder').value) || this.data.categories.length + 1;
+                const type = document.getElementById('categoryTypeToggle').checked ? 'fixed' : 'percentage';
+
+                if (!name || !value) {
+                    this.showNotification('لطفا نام و مقدار را وارد کنید', 'error');
+                    return;
+                }
+
+                const subcategories = [];
+                const subItems = document.getElementById('subcategoriesList').querySelectorAll('.subcategory-form-item');
+                subItems.forEach((item, index) => {
+                    const id = index + 1;
+                    const subName = document.getElementById(`sub_name_${id}`)?.value;
+                    const subType = document.getElementById(`sub_type_${id}`)?.value || 'percentage';
+                    const subValue = parseFloat(document.getElementById(`sub_value_${id}`)?.value) || 0;
+                    
+                    if (subName && subValue) {
+                        subcategories.push({ 
+                            name: subName, 
+                            value: subValue,
+                            type: subType
+                        });
+                    }
+                });
+
+                const categoryData = {
+                    name,
+                    value,
+                    type,
+                    color,
+                    order,
+                    subcategories
+                };
+
+                if (this.editingCategoryId) {
+                    const index = this.data.categories.findIndex(c => c.id === this.editingCategoryId);
+                    if (index !== -1) {
+                        this.data.categories[index] = {
+                            ...categoryData,
+                            id: this.editingCategoryId
+                        };
+                        this.addHistory('ویرایش دسته‌بندی', `${name} ویرایش شد`);
+                        this.showNotification('دسته‌بندی ویرایش شد', 'success');
+                    }
+                } else {
+                    const newCategory = {
+                        ...categoryData,
+                        id: Date.now()
+                    };
+                    this.data.categories.push(newCategory);
+                    this.addHistory('دسته‌بندی', `${name} اضافه شد`);
+                    this.showNotification('دسته‌بندی ذخیره شد', 'success');
+                }
+
+                this.saveData();
+                this.loadCategories();
+                this.updateDisplay();
+                this.closeCategoryModal();
+            },
+
+            loadCategories() {
+                const container = document.getElementById('categoriesList');
+                if (!container) return;
+
+                if (this.data.categories.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📁</div>
+                            <p>هنوز دسته‌بندی‌ای اضافه نشده است</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = '';
+                
+                // Apply current sort
+                if (this.data.settings.sortBy && this.data.settings.sortBy !== 'default') {
+                    const sortSelect = document.querySelector('.sort-select');
+                    if (sortSelect) {
+                        sortSelect.value = this.data.settings.sortBy;
+                    }
+                }
+                
+                this.data.categories.forEach(category => {
+                    const allocation = this.calculateCategoryAllocation(category);
+                    
+                    const div = document.createElement('div');
+                    div.className = 'category-item';
+                    div.dataset.categoryId = category.id;
+                    div.innerHTML = `
+                        <span class="drag-handle">⋮⋮</span>
+                        <div class="category-header">
+                            <div>
+                                <span class="category-name" style="color: ${category.color}">${category.name}</span>
+                                <small style="margin-right: 10px; color: var(--text-secondary)">
+                                    ${category.type === 'percentage' ? category.value + '%' : this.formatNumber(category.value) + ' ' + this.data.settings.currency}
+                                </small>
+                            </div>
+                            <div class="category-amount">${this.formatNumber(allocation.total)} ${this.data.settings.currency}</div>
+                        </div>
+                        
+                        <!-- Multi-segment progress bar -->
+                        <div class="progress-multi">
+                            ${allocation.percentageAmount > 0 ? `
+                                <div class="progress-segment allocated" style="width: ${(allocation.percentageAmount / allocation.total * 100)}%">
+                                    ${((allocation.percentageAmount / allocation.total * 100)).toFixed(0)}%
+                                </div>
+                            ` : ''}
+                            ${allocation.fixedAmount > 0 ? `
+                                <div class="progress-segment used" style="width: ${(allocation.fixedAmount / allocation.total * 100)}%">
+                                    ${((allocation.fixedAmount / allocation.total * 100)).toFixed(0)}%
+                                </div>
+                            ` : ''}
+                            ${allocation.remaining > 0 ? `
+                                <div class="progress-segment remaining" style="width: ${allocation.remainingPercentage}%">
+                                    ${allocation.remainingPercentage.toFixed(0)}%
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="progress-legend">
+                            ${allocation.percentageAmount > 0 ? `
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: #3b82f6;"></div>
+                                    <span>درصدی: ${this.formatNumber(allocation.percentageAmount)}</span>
+                                </div>
+                            ` : ''}
+                            ${allocation.fixedAmount > 0 ? `
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: #f59e0b;"></div>
+                                    <span>ثابت: ${this.formatNumber(allocation.fixedAmount)}</span>
+                                </div>
+                            ` : ''}
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #10b981;"></div>
+                                <span>باقی‌مانده: ${this.formatNumber(allocation.remaining)}</span>
+                            </div>
+                        </div>
+
+                        <div class="category-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">بودجه کل</div>
+                                <div class="stat-value">${this.formatNumber(allocation.total)}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">استفاده شده</div>
+                                <div class="stat-value" style="color: ${allocation.used > allocation.total ? 'var(--danger)' : 'var(--warning)'}">
+                                    ${this.formatNumber(allocation.used)}
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">باقی‌مانده</div>
+                                <div class="stat-value" style="color: ${allocation.remaining < 0 ? 'var(--danger)' : 'var(--success)'}">
+                                    ${this.formatNumber(allocation.remaining)}
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">وضعیت</div>
+                                <div class="stat-value">
+                                    ${allocation.remaining < 0 ? '❌' : allocation.remaining === 0 ? '✅' : '⚡'}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${category.subcategories && category.subcategories.length > 0 ? `
+                            <div class="subcategory-list">
+                                ${category.subcategories.map(sub => {
+                                    let subAmount;
+                                    if (sub.type === 'percentage') {
+                                        subAmount = allocation.total * sub.value / 100;
+                                    } else {
+                                        subAmount = sub.value;
+                                    }
+                                    
+                                    return `
+                                        <div class="subcategory-item">
+                                            <div>
+                                                <span>${sub.name}</span>
+                                                <span class="type-badge" style="margin-right: 10px;">
+                                                    ${sub.type === 'percentage' ? sub.value + '%' : 'ثابت'}
+                                                </span>
+                                            </div>
+                                            <span>${this.formatNumber(subAmount)} ${this.data.settings.currency}</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        <div style="margin-top: 10px;">
+                            <button class="btn btn-warning btn-sm" onclick="app.editCategory(${category.id})">✏️ ویرایش</button>
+                            <button class="btn btn-danger btn-sm" onclick="app.deleteCategory(${category.id})">🗑️ حذف</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+                
+                // Setup drag and drop
+                this.setupDragAndDrop();
+            },
+
+            editCategory(id) {
+                this.showCategoryModal(id);
+            },
+
+            deleteCategory(id) {
+                if (confirm('آیا از حذف این دسته‌بندی مطمئن هستید؟')) {
+                    const category = this.data.categories.find(c => c.id === id);
+                    this.data.categories = this.data.categories.filter(c => c.id !== id);
+                    this.saveData();
+                    this.loadCategories();
+                    this.updateDisplay();
+                    this.addHistory('حذف', `دسته‌بندی ${category.name} حذف شد`);
+                    this.showNotification('دسته‌بندی حذف شد', 'success');
+                }
+            },
+
+            // Savings Management
+            toggleSavingsType() {
+                const isFixed = document.getElementById('savingsTypeToggle').checked;
+                document.getElementById('savingsTypeLabel').textContent = isFixed ? 'مبلغ ثابت' : 'درصدی';
+                document.getElementById('savingsLabel').textContent = isFixed ? 'مبلغ پس‌انداز (تومان)' : 'درصد پس‌انداز';
+            },
+
+            updateSavings() {
+                const type = document.getElementById('savingsTypeToggle').checked ? 'fixed' : 'percentage';
+                const value = parseFloat(document.getElementById('savingsValue').value) || 0;
+
+                this.data.savings = { type, value };
+                this.saveData();
+                this.updateDisplay();
+                this.addHistory('پس‌انداز', `تنظیمات پس‌انداز بروزرسانی شد`);
+                this.showNotification('تنظیمات پس‌انداز ذخیره شد', 'success');
+            },
+
+            // Quick Distribution
+            addQuickItem() {
+                const name = prompt('نام مورد را وارد کنید:');
+                if (!name) return;
+
+                const percentage = prompt('درصد توزیع را وارد کنید:');
+                if (!percentage || isNaN(percentage)) return;
+
+                this.data.quickItems.push({
+                    id: Date.now(),
+                    name,
+                    percentage: parseFloat(percentage)
+                });
+
+                this.loadQuickItems();
+                this.saveData();
+            },
+
+            loadQuickItems() {
+                const container = document.getElementById('quickItems');
+                if (!container) return;
+
+                if (this.data.quickItems.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">موردی اضافه نشده است</p>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                this.data.quickItems.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'category-item';
+                    div.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>${item.name}</span>
+                            <span>${item.percentage}%</span>
+                            <span id="quick-amount-${item.id}">0 ${this.data.settings.currency}</span>
+                            <button class="btn btn-danger btn-sm" onclick="app.deleteQuickItem(${item.id})">حذف</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            },
+
+            deleteQuickItem(id) {
+                this.data.quickItems = this.data.quickItems.filter(item => item.id !== id);
+                this.loadQuickItems();
+                this.saveData();
+            },
+
+            calculateQuick() {
+                const amount = parseFloat(document.getElementById('quickAmount').value) || 0;
+                if (!amount) {
+                    this.showNotification('لطفا مبلغ را وارد کنید', 'error');
+                    return;
+                }
+
+                let totalPercentage = 0;
+                this.data.quickItems.forEach(item => {
+                    totalPercentage += item.percentage;
+                });
+
+                if (totalPercentage > 100) {
+                    this.showNotification('مجموع درصدها بیشتر از 100 است!', 'error');
+                    return;
+                }
+
+                this.data.quickItems.forEach(item => {
+                    const itemAmount = amount * item.percentage / 100;
+                    const element = document.getElementById(`quick-amount-${item.id}`);
+                    if (element) {
+                        element.textContent = `${this.formatNumber(itemAmount)} ${this.data.settings.currency}`;
+                    }
+                });
+
+                this.addHistory('توزیع سریع', `مبلغ ${this.formatNumber(amount)} ${this.data.settings.currency} توزیع شد`);
+                this.showNotification('محاسبه انجام شد', 'success');
+            },
+
+            // History Management
+            addHistory(type, description) {
+                this.data.history.unshift({
+                    id: Date.now(),
+                    type,
+                    description,
+                    date: new Date().toLocaleString('fa-IR')
+                });
+
+                if (this.data.history.length > 100) {
+                    this.data.history = this.data.history.slice(0, 100);
+                }
+
+                this.saveData();
+            },
+
+            loadHistory() {
+                const container = document.getElementById('historyList');
+                if (!container) return;
+
+                if (this.data.history.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📜</div>
+                            <p>تاریخچه‌ای وجود ندارد</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = '';
+                this.data.history.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'category-item';
+                    div.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${item.type}</strong>: ${item.description}
+                                <br>
+                                <small style="color: var(--text-secondary)">${item.date}</small>
+                            </div>
+                            <button class="btn btn-danger btn-sm" onclick="app.deleteHistoryItem(${item.id})">حذف</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            },
+
+            deleteHistoryItem(id) {
+                this.data.history = this.data.history.filter(item => item.id !== id);
+                this.loadHistory();
+                this.saveData();
+            },
+
+            clearHistory() {
+                if (confirm('آیا از پاک کردن تمام تاریخچه مطمئن هستید؟')) {
+                    this.data.history = [];
+                    this.loadHistory();
+                    this.saveData();
+                    this.showNotification('تاریخچه پاک شد', 'success');
+                }
+            },
+
+            // Display Updates
+            updateDisplay() {
+                document.getElementById('mainIncome').value = this.data.income || '';
+
+                let totalExpenses = 0;
+                this.data.categories.forEach(category => {
+                    const allocation = this.calculateCategoryAllocation(category);
+                    totalExpenses += allocation.total;
+                });
+
+                let savings = 0;
+                if (this.data.savings.type === 'percentage') {
+                    savings = this.data.income * this.data.savings.value / 100;
+                } else {
+                    savings = this.data.savings.value;
+                }
+
+                const remaining = this.data.income - totalExpenses - savings;
+
+                document.getElementById('totalIncomeDisplay').textContent = `${this.formatNumber(this.data.income)} ${this.data.settings.currency}`;
+                document.getElementById('totalExpensesDisplay').textContent = `${this.formatNumber(totalExpenses)} ${this.data.settings.currency}`;
+                document.getElementById('totalSavingsDisplay').textContent = `${this.formatNumber(savings)} ${this.data.settings.currency}`;
+                document.getElementById('remainingDisplay').textContent = `${this.formatNumber(remaining)} ${this.data.settings.currency}`;
+
+                const remainingElement = document.getElementById('remainingDisplay');
+                if (remaining < 0) {
+                    remainingElement.style.color = '#ef4444';
+                } else if (remaining < this.data.income * 0.1) {
+                    remainingElement.style.color = '#f59e0b';
+                } else {
+                    remainingElement.style.color = '#10b981';
+                }
+
+                document.getElementById('savingsValue').value = this.data.savings.value || '';
+                document.getElementById('savingsTypeToggle').checked = this.data.savings.type === 'fixed';
+                this.toggleSavingsType();
+
+                this.updateSummary();
+            },
+
+            updateSummary() {
+                const container = document.getElementById('summaryContent');
+                if (!container) return;
+
+                const totalExpenses = this.data.categories.reduce((sum, cat) => {
+                    const allocation = this.calculateCategoryAllocation(cat);
+                    return sum + allocation.total;
+                }, 0);
+
+                const savings = this.data.savings.type === 'percentage' 
+                    ? this.data.income * this.data.savings.value / 100 
+                    : this.data.savings.value;
+
+                const remaining = this.data.income - totalExpenses - savings;
+                const savingsPercentage = this.data.income > 0 ? (savings / this.data.income * 100).toFixed(1) : 0;
+                const expensesPercentage = this.data.income > 0 ? (totalExpenses / this.data.income * 100).toFixed(1) : 0;
+
+                container.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div>
+                            <h4>📊 وضعیت کلی</h4>
+                            <p>درصد هزینه‌ها: ${expensesPercentage}%</p>
+                            <p>درصد پس‌انداز: ${savingsPercentage}%</p>
+                            <p>تعداد دسته‌بندی‌ها: ${this.data.categories.length}</p>
+                        </div>
+                        <div>
+                            <h4>💡 توصیه‌ها</h4>
+                            ${remaining < 0 ? '<p style="color: var(--danger)">⚠️ هزینه‌ها از درآمد بیشتر است!</p>' : ''}
+                            ${savingsPercentage < 20 ? '<p style="color: var(--warning)">💰 پس‌انداز کمتر از 20% است</p>' : '<p style="color: var(--success)">✅ پس‌انداز مناسب</p>'}
+                            ${expensesPercentage > 70 ? '<p style="color: var(--warning)">📉 هزینه‌ها بالاست</p>' : ''}
+                        </div>
+                        <div>
+                            <h4>📈 آمار ماهیانه</h4>
+                            <p>درآمدهای اضافی: ${this.data.additionalIncome.length} مورد</p>
+                            <p>تراکنش‌های ثبت شده: ${this.data.history.length}</p>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // Reports Generation
+            generateReports() {
+                const container = document.getElementById('reportsContent');
+                if (!container) return;
+
+                const totalExpenses = this.data.categories.reduce((sum, cat) => {
+                    const allocation = this.calculateCategoryAllocation(cat);
+                    return sum + allocation.total;
+                }, 0);
+
+                const savings = this.data.savings.type === 'percentage' 
+                    ? this.data.income * this.data.savings.value / 100 
+                    : this.data.savings.value;
+
+                let reportHTML = `
+                    <h3>گزارش مالی ماهیانه</h3>
+                    <div style="margin: 20px 0;">
+                        <h4>درآمدها</h4>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background: var(--bg-secondary);">
+                                <th style="padding: 10px; text-align: right;">منبع</th>
+                                <th style="padding: 10px; text-align: left;">مبلغ</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border);">درآمد اصلی</td>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border);">${this.formatNumber(this.data.income - this.data.additionalIncome.reduce((sum, inc) => sum + inc.amount, 0))} ${this.data.settings.currency}</td>
+                            </tr>
+                `;
+
+                this.data.additionalIncome.forEach(income => {
+                    reportHTML += `
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid var(--border);">${income.source}</td>
+                            <td style="padding: 10px; border-bottom: 1px solid var(--border);">${this.formatNumber(income.amount)} ${this.data.settings.currency}</td>
+                        </tr>
+                    `;
+                });
+
+                reportHTML += `
+                            <tr style="background: var(--bg-secondary); font-weight: bold;">
+                                <td style="padding: 10px;">جمع کل</td>
+                                <td style="padding: 10px;">${this.formatNumber(this.data.income)} ${this.data.settings.currency}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <h4>هزینه‌ها</h4>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background: var(--bg-secondary);">
+                                <th style="padding: 10px; text-align: right;">دسته‌بندی</th>
+                                <th style="padding: 10px; text-align: center;">نوع</th>
+                                <th style="padding: 10px; text-align: center;">وضعیت</th>
+                                <th style="padding: 10px; text-align: left;">مبلغ</th>
+                            </tr>
+                `;
+
+                this.data.categories.forEach(category => {
+                    const allocation = this.calculateCategoryAllocation(category);
+                    
+                    reportHTML += `
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid var(--border);">${category.name}</td>
+                            <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: center;">${category.type === 'percentage' ? category.value + '%' : 'ثابت'}</td>
+                            <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: center;">
+                                ${allocation.usedPercentage.toFixed(0)}% استفاده شده
+                            </td>
+                            <td style="padding: 10px; border-bottom: 1px solid var(--border);">${this.formatNumber(allocation.total)} ${this.data.settings.currency}</td>
+                        </tr>
+                    `;
+
+                    if (category.subcategories && category.subcategories.length > 0) {
+                        category.subcategories.forEach(sub => {
+                            let subAmount = sub.type === 'percentage' 
+                                ? allocation.total * sub.value / 100 
+                                : sub.value;
+                            
+                            reportHTML += `
+                                <tr style="background: var(--bg-main);">
+                                    <td style="padding: 10px 10px 10px 30px; border-bottom: 1px solid var(--border); font-size: 14px;">↳ ${sub.name}</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: center; font-size: 14px;">${sub.type === 'percentage' ? sub.value + '%' : 'ثابت'}</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: center; font-size: 14px;">-</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border); font-size: 14px;">${this.formatNumber(subAmount)} ${this.data.settings.currency}</td>
+                                </tr>
+                            `;
+                        });
+                    }
+                });
+
+                reportHTML += `
+                            <tr style="background: var(--bg-secondary); font-weight: bold;">
+                                <td style="padding: 10px;" colspan="3">جمع کل هزینه‌ها</td>
+                                <td style="padding: 10px;">${this.formatNumber(totalExpenses)} ${this.data.settings.currency}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <h4>خلاصه</h4>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border);">درآمد کل</td>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: left;">${this.formatNumber(this.data.income)} ${this.data.settings.currency}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border);">هزینه‌ها</td>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: left;">${this.formatNumber(totalExpenses)} ${this.data.settings.currency}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border);">پس‌انداز</td>
+                                <td style="padding: 10px; border-bottom: 1px solid var(--border); text-align: left;">${this.formatNumber(savings)} ${this.data.settings.currency}</td>
+                            </tr>
+                            <tr style="background: var(--bg-secondary); font-weight: bold;">
+                                <td style="padding: 10px;">باقی‌مانده</td>
+                                <td style="padding: 10px; text-align: left; color: ${this.data.income - totalExpenses - savings < 0 ? 'var(--danger)' : 'var(--success)'}">
+                                    ${this.formatNumber(this.data.income - totalExpenses - savings)} ${this.data.settings.currency}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="app.printReport()">🖨️ چاپ گزارش</button>
+                `;
+
+                container.innerHTML = reportHTML;
+            },
+
+            // Settings Management
+            saveSettings() {
+                this.data.settings.currency = document.getElementById('currencyUnit').value;
+                this.data.settings.numberFormat = document.getElementById('numberFormat').value;
+                this.data.settings.defaultView = document.getElementById('defaultView').value;
+                this.data.settings.password = document.getElementById('appPassword').value;
+
+                this.saveData();
+                this.updateDisplay();
+                this.loadCategories();
+                this.showNotification('تنظیمات ذخیره شد', 'success');
+            },
+
+            // Utility Functions
+            formatNumber(num) {
+                if (this.data.settings.numberFormat === 'fa') {
+                    return new Intl.NumberFormat('fa-IR').format(num);
+                }
+                return new Intl.NumberFormat('en-US').format(num);
+            },
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            },
+
+            // Export/Import Functions
+            exportData() {
+                const dataStr = JSON.stringify(this.data, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = `financial_backup_${new Date().toISOString().split('T')[0]}.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
+                this.showNotification('فایل پشتیبان دانلود شد', 'success');
+            },
+
+            backupData() {
+                this.exportData();
+            },
+
+            restoreData() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    
+                    reader.onload = (event) => {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            this.data = data;
+                            this.saveData();
+                            this.applySettings();
+                            this.updateDisplay();
+                            this.loadCategories();
+                            this.showNotification('اطلاعات بازیابی شد', 'success');
+                            location.reload();
+                        } catch (error) {
+                            this.showNotification('خطا در بازیابی اطلاعات', 'error');
+                        }
+                    };
+                    
+                    reader.readAsText(file);
+                };
+                
+                input.click();
+            },
+
+            resetAll() {
+                if (confirm('آیا از پاک کردن تمام اطلاعات مطمئن هستید؟ این عمل قابل بازگشت نیست!')) {
+                    if (confirm('برای اطمینان، دوباره تایید کنید')) {
+                        localStorage.removeItem('financialPlannerData');
+                        location.reload();
+                    }
+                }
+            },
+
+            printReport() {
+                window.print();
+            },
+
+            showCalculator() {
+                const calc = prompt('عبارت ریاضی را وارد کنید (مثال: 1000000 + 500000):');
+                if (calc) {
+                    try {
+                        const result = eval(calc);
+                        alert(`نتیجه: ${this.formatNumber(result)}`);
+                    } catch (e) {
+                        alert('خطا در محاسبه');
+                    }
+                }
+            },
+
+            // Charts (placeholder)
+            initCharts() {
+                console.log('Charts initialized');
+            },
+
+            updateCharts() {
+                console.log('Charts updated');
+            }
+        };
+
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+        // Auto-save before page unload
+        window.addEventListener('beforeunload', () => {
+            app.saveData();
+        });
+    </script>
+
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #reportsContent, #reportsContent * {
+                visibility: visible;
+            }
+            #reportsContent {
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+        }
+    </style>
+</body>
+</html>
